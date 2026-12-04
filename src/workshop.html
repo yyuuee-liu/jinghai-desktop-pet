@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>镜海角色工坊</title>
+  <link rel="stylesheet" href="./workshop.css">
+</head>
+<body>
+  <main class="workshop-shell">
+    <header class="workshop-header">
+      <div><span class="eyebrow">MIRROR SEA · CHARACTER STUDIO</span><h1>创建一位新的桌面居民</h1><p>先完成可陪伴、可聊天的基础角色。所有素材只保存在这台电脑。</p></div>
+      <button id="close-workshop" class="ghost-button" type="button">稍后再做</button>
+    </header>
+
+    <form id="character-form" class="workshop-grid">
+      <section class="preview-column">
+        <div id="portrait-dropzone" class="portrait-dropzone" tabindex="0">
+          <img id="portrait-preview" alt="角色立绘预览" hidden>
+          <div id="portrait-empty" class="portrait-empty"><b>上传角色立绘</b><span>PNG、JPG 或 WEBP · 最大 15 MB</span><small>推荐透明背景、完整角色、四周留少量空间</small></div>
+          <input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <button id="choose-portrait" class="secondary-button" type="button">选择立绘</button>
+        <div class="desktop-preview">
+          <span>桌面预览</span>
+          <div id="mini-pet" class="mini-pet"><img id="mini-portrait" alt="" hidden><b id="mini-name">新角色</b><small>安静待着</small></div>
+        </div>
+        <div class="privacy-note"><b>本地创建</b><span>立绘会复制进桌宠的数据目录；本步骤不会调用模型或上传图片。</span></div>
+      </section>
+
+      <section class="editor-column">
+        <nav class="step-strip" aria-label="创建步骤"><span class="active">1 形象</span><span class="active">2 身份</span><span class="active">3 人格</span><span>4 动画（以后）</span></nav>
+        <div class="form-section">
+          <div class="section-heading"><span>01</span><div><h2>角色身份</h2><p>这些信息会进入角色的固定事实。</p></div></div>
+          <div class="field-grid">
+            <label class="wide">角色名字<input id="character-name-input" maxlength="40" required placeholder="例如：阿澜"></label>
+            <label>性别<select id="character-gender"><option value="unspecified">暂不设定</option><option value="female">女性</option><option value="male">男性</option><option value="nonbinary">非二元 / 其他</option></select></label>
+            <label>使用代词<input id="character-pronoun" maxlength="8" value="TA" placeholder="她 / 他 / TA"></label>
+            <label class="wide">外貌描述<textarea id="character-appearance" rows="2" maxlength="500" placeholder="发色、瞳色、身高、穿着和辨识度高的特征"></textarea></label>
+            <label>角色主色<input id="character-color" type="color" value="#7186c9"></label>
+            <label>与你的初始关系<input id="character-relationship" maxlength="200" value="刚刚认识的陪伴者"></label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-heading"><span>02</span><div><h2>人格与表达</h2><p>明确语气和边界，比堆很多形容词更稳定。</p></div></div>
+          <div class="field-grid">
+            <label class="wide">性格关键词<input id="character-traits" required placeholder="用逗号分隔，例如：冷静，细心，有一点毒舌"></label>
+            <label class="wide">说话方式<textarea id="character-speaking" required rows="3" maxlength="1000" placeholder="句子长短、语气、称呼习惯、会不会开玩笑，以及不会怎样说话"></textarea></label>
+            <label class="wide">角色背景与世界观位置<textarea id="character-background" rows="4" maxlength="4000" placeholder="身份、职业、生活环境、重要经历；无需一次写完，以后还能修改"></textarea></label>
+            <label class="wide">示例对白<textarea id="character-examples" rows="4" placeholder="每行一句。最好写普通问候、工作提醒、用户低落时的回应。"></textarea></label>
+            <label class="wide">明确边界<textarea id="character-boundaries" rows="3" placeholder="每行一条，例如：不会羞辱用户；不会擅自确认恋爱关系"></textarea></label>
+          </div>
+        </div>
+
+        <div class="dialogue-preview">
+          <span>对白预览</span><blockquote id="dialogue-preview-text">“等你把基本资料写完，我就能在桌面上和你见面了。”</blockquote>
+        </div>
+        <div id="workshop-status" class="workshop-status" role="status"></div>
+        <footer class="form-footer"><span>保存后仍可在设置中修改 Prompt，并决定是否加入五人出场阵容。</span><button id="save-character" class="primary-button" type="submit">创建角色</button></footer>
+      </section>
+    </form>
+  </main>
+  <script type="module" src="./workshop.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>镜海桌面便签</title>
+  <link rel="stylesheet" href="./todo-widget.css">
+</head>
+<body>
+  <main class="note" aria-label="镜海桌面待办便签">
+    <span class="tape tape-left" aria-hidden="true"></span><span class="tape tape-right" aria-hidden="true"></span>
+    <header class="note-header">
+      <div><span class="eyebrow">MIRROR SEA · TODAY</span><h1>待办便签</h1></div>
+      <div class="note-actions"><time id="note-date"></time><button id="note-hide" type="button" title="隐藏便签" aria-label="隐藏便签">×</button></div>
+    </header>
+    <div class="note-rule" aria-hidden="true"></div>
+    <section class="note-status"><span id="note-status">正在整理今天的清单</span><b id="note-count">0</b></section>
+    <form id="note-form" class="note-composer">
+      <input id="note-title" maxlength="120" autocomplete="off" placeholder="写下一件要做的事…" required>
+      <div><input id="note-due" type="datetime-local" aria-label="截止时间"><button id="note-cancel" type="button" hidden>取消</button><button id="note-submit" type="submit">添加</button></div>
+    </form>
+    <section id="note-list" class="note-list" aria-live="polite"></section>
+    <footer>拖动顶部移动便签 · 与桌宠 <b>「日程」</b> 实时同步</footer>
+  </main>
+  <script type="module" src="./todo-widget.mjs"></script>
+</body>
+</html>

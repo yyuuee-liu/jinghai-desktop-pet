@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "requireActivation": false,
+  "proxyUrl": "http://127.0.0.1:8787",
+  "allowDirectProviderSettings": true
+}

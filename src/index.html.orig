@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'">
+  <title>镜海 OC 桌宠</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="app" class="desktop-world">
+    <section id="pet-space" class="pet-space" aria-label="桌宠">
+      <div id="speech" class="speech-bubble">早。今天也一起工作。</div>
+
+      <div id="character" class="character action-idle" aria-label="兰擎秋">
+        <span class="floor-shadow"></span>
+        <span class="character-figure">
+        <img id="character-art" class="character-art" src="./assets/lan-qingqiu.png" alt="兰擎秋 Q 版立绘" draggable="false">
+          <span class="face-glint" aria-hidden="true"></span>
+        </span>
+        <span id="bond-heart" class="bond-heart" aria-hidden="true">♥</span>
+        <span class="motion-accent" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button id="pet-interact" class="pet-interact" aria-label="点击与兰擎秋互动" title="点击互动"></button>
+        <span class="activity-mark"><i></i><i></i><i></i></span>
+      </div>
+
+      <div class="identity">
+        <strong id="character-name">兰擎秋</strong>
+        <span id="activity-label">正在整理报告</span>
+      </div>
+      <img id="desktop-collectible" class="desktop-collectible" alt="" hidden>
+
+      <button id="desktop-timer" class="desktop-timer" data-open-panel="tasks" aria-label="打开番茄钟" hidden>
+        <small id="desktop-timer-phase">工作</small><strong id="desktop-timer-clock">25:00</strong>
+      </button>
+
+      <section id="work-detection-card" class="work-detection-card" aria-live="polite" hidden>
+        <strong id="work-detection-title">检测到持续工作</strong>
+        <span id="work-detection-copy">要把刚才这段计入工作吗？</span>
+        <div><button id="work-detection-dismiss" type="button">这次不算</button><button id="work-detection-accept" type="button">计入并继续</button></div>
+      </section>
+      <section id="focus-recovery-card" class="work-detection-card focus-recovery-card" aria-live="polite" hidden>
+        <strong>计时已替你暂停</strong>
+        <span id="focus-recovery-copy">离开期间没有计时。</span>
+        <div><button id="focus-recovery-end" type="button">结束本轮</button><button id="focus-recovery-resume" type="button">继续计时</button></div>
+      </section>
+
+      <div id="hover-tools" class="hover-tools" aria-label="桌宠功能">
+        <button data-open-panel="chat" class="tool" title="聊天"><span>⌁</span><small>聊天</small></button>
+        <button data-open-panel="tasks" class="tool" title="日程与生活记录"><span>✓</span><small>日程</small></button>
+        <button data-open-panel="info" class="tool" title="我的档案"><span>◎</span><small>我的</small></button>
+        <button data-open-panel="settings" class="tool" title="设置"><span>⚙</span><small>设置</small></button>
+        <button id="position-lock" class="tool" title="锁定桌宠位置"><span>↔</span><small>锁定</small></button>
+        <button id="hide-button" class="tool" title="最小化或退出桌宠"><span>–</span><small>收起</small></button>
+      </div>
+    </section>
+
+    <div id="window-action-dialog" class="window-action-dialog" role="dialog" aria-modal="true" aria-labelledby="window-action-title" hidden>
+      <section class="window-action-card">
+        <div id="window-action-choice">
+          <strong id="window-action-title">要暂时收起，还是关闭程序？</strong>
+          <p>最小化后可以从 Dock、菜单栏“镜海”或按 ⌘⇧J 恢复。</p>
+          <div class="window-action-options">
+            <button type="button" data-window-action="minimize">最小化</button>
+            <button type="button" data-window-action="quit" class="danger">关闭程序</button>
+          </div>
+          <button id="window-action-cancel" type="button" class="window-action-cancel">取消</button>
+        </div>
+        <div id="window-action-confirm" hidden>
+          <strong id="window-confirm-title">确认最小化？</strong>
+          <p id="window-confirm-copy"></p>
+          <div class="window-action-options">
+            <button id="window-action-back" type="button">返回</button>
+            <button id="window-action-commit" type="button">确认</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="usage-start-dialog" class="window-action-dialog" role="dialog" aria-modal="true" aria-labelledby="usage-start-title" hidden>
+      <section class="window-action-card">
+        <div id="usage-start-choice">
+          <strong id="usage-start-title">启用今日设备活动统计？</strong>
+          <p>只累计屏幕活跃时长、前台软件时长和按键次数；不会保存按键内容、窗口标题或文件内容。</p>
+          <div class="window-action-options">
+            <button id="usage-start-cancel" type="button">暂不开启</button>
+            <button id="usage-start-next" type="button">继续</button>
+          </div>
+        </div>
+        <div id="usage-start-confirm" hidden>
+          <strong>再次确认自动开始统计？</strong>
+          <p>本次程序运行期间会持续累计，退出程序即停止。按键计数可能需要 macOS 辅助功能权限。</p>
+          <div class="window-action-options">
+            <button id="usage-start-back" type="button">返回</button>
+            <button id="usage-start-commit" type="button">确认并启动</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside id="floating-card" class="floating-card" aria-hidden="true">
+      <header>
+        <div><strong id="card-title">说话</strong><span id="card-subtitle">简单聊几句</span></div>
+        <button id="close-card" title="关闭">×</button>
+      </header>
+
+      <section id="chat-panel" class="card-panel">
+        <div class="chat-section-switch">
+          <button type="button" data-chat-view="conversation" class="active">单人聊天</button>
+          <button type="button" data-chat-view="group">多人房间</button>
+          <button type="button" data-chat-view="archive">角色档案</button>
+        </div>
+        <div id="chat-conversation-view" class="chat-secondary-view">
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <form id="chat-form" class="composer">
+            <input id="chat-input" maxlength="300" placeholder="说点什么…" autocomplete="off">
+            <button type="submit">发送</button>
+          </form>
+          <div class="quick-row">
+            <button data-quick="我完成了一件事">完成了</button>
+            <button data-quick="我有点累">有点累</button>
+            <button data-action="hydrate">喝过水了</button>
+          </div>
+        </div>
+        <div id="group-chat-view" class="chat-secondary-view" hidden>
+          <div id="group-room-list" class="group-room-list">
+            <div class="group-list-heading"><div><strong>多人会话</strong><span>5 个常驻房间</span></div><small>大群会自己水群</small></div>
+            <div id="group-room-presets" class="group-room-presets"></div>
+          </div>
+          <div id="group-room-chat" class="group-room-chat" hidden>
+            <div class="group-room-status"><button id="group-room-back" type="button" aria-label="返回多人会话">‹</button><div id="group-room-status">选择一个固定房间开始聊天</div></div>
+            <div id="group-messages" class="messages group-messages" aria-live="polite"></div>
+            <form id="group-chat-form" class="composer">
+              <input id="group-chat-input" maxlength="300" placeholder="先选择一个多人房间…" autocomplete="off" disabled>
+              <button type="submit" disabled>发送</button>
+            </form>
+            <small class="group-chat-note">群聊不会增加任何单一角色的亲密度；公共休息室会按自己的节奏出现新消息。</small>
+          </div>
+        </div>
+        <div id="character-archive-view" class="chat-secondary-view" hidden>
+          <div id="character-archive-list" class="character-archive-list"></div>
+          <div id="character-archive-reader" class="character-archive-reader" hidden></div>
+        </div>
+      </section>
+
+      <section id="tasks-panel" class="card-panel">
+        <div class="agenda-toolbar">
+          <strong id="agenda-date-label">今日记录</strong>
+          <button id="agenda-today" type="button">回到今天</button>
+        </div>
+        <section class="today-overview">
+          <header><div><strong>今天</strong><span id="today-overview-date"></span></div><b id="today-work-total">0 分钟</b></header>
+          <div id="today-overview-stats" class="today-overview-stats"></div>
+          <div id="today-priority-task" class="today-priority-task"></div>
+          <div class="today-overview-actions"><button id="today-start-primary" type="button">开始最重要任务</button><button id="today-close-day" type="button">今日收尾</button></div>
+        </section>
+        <form id="todo-form" class="composer">
+          <input id="todo-input" maxlength="120" placeholder="输入待办，末尾按空格选择 DDL" autocomplete="off">
+          <input id="todo-due" type="hidden">
+          <button id="todo-due-badge" class="todo-due-badge" type="button" hidden></button>
+          <button type="submit">添加</button>
+        </form>
+        <div id="todo-date-picker" class="todo-date-picker" hidden>
+          <small>选择截止日期</small>
+          <div id="todo-date-options" class="todo-date-options"></div>
+          <label>具体时间<input id="todo-due-time" type="time" value="23:59"></label>
+          <div class="todo-date-actions"><button id="todo-no-due" type="button">不设置 DDL</button><button id="confirm-todo-due" type="button">确定</button></div>
+        </div>
+        <div id="todo-list-label" class="section-label">全部待办</div>
+        <div id="todo-list" class="todo-list"></div>
+        <div class="section-label">番茄钟</div>
+        <div class="pomodoro-card">
+          <div class="pomodoro-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="51"></circle><circle id="focus-ring" class="ring-progress" cx="60" cy="60" r="51"></circle></svg>
+            <strong id="focus-clock">25:00</strong>
+          </div>
+          <div class="pomodoro-controls">
+            <div class="mini-switch"><button data-timer-mode="countdown" class="active">倒计时</button><button data-timer-mode="countup">正计时</button></div>
+            <div class="mini-switch"><button data-focus-phase="work" class="active">工作</button><button data-focus-phase="rest">休息</button></div>
+            <select id="focus-duration"><option value="5">5 分钟</option><option value="15">15 分钟</option><option value="25" selected>25 分钟</option><option value="45">45 分钟</option><option value="60">60 分钟</option></select>
+            <button id="focus-toggle">开始专注</button>
+            <small id="focus-linked-task">尚未关联待办</small>
+          </div>
+        </div>
+        <div class="section-label">智能工作记录</div>
+        <div class="smart-work-card">
+          <div><strong id="smart-work-status">尚未开始</strong><span id="smart-work-detail">检测到持续使用工作软件时会询问你</span></div>
+          <button id="smart-work-toggle" type="button">手动开始</button>
+          <small>忘记操作时可以补记：</small>
+          <div class="retro-work-actions"><button type="button" data-retro-work="15">15 分钟</button><button type="button" data-retro-work="30">30 分钟</button><button type="button" data-retro-work="60">60 分钟</button></div>
+        </div>
+        <section class="life-journal">
+          <header><div><strong id="life-journal-title">今日生活节奏</strong><span id="life-journal-note">照顾身体也算今天的重要事项</span></div><div class="life-journal-meta"><b id="life-journal-total">0 次</b><button id="life-undo" type="button" hidden>撤销刚才记录</button></div></header>
+          <div class="routine-actions life-actions">
+            <button class="life-action" data-action="hydrate"><i>💧</i><span><strong>喝水</strong><small id="life-hydrate-status">尚未记录</small></span></button>
+            <button class="life-action" data-action="move"><i>◌</i><span><strong>活动</strong><small id="life-move-status">尚未记录</small></span></button>
+            <button class="life-action" data-action="break"><i>☁</i><span><strong>休息</strong><small id="life-break-status">尚未记录</small></span></button>
+          </div>
+          <div id="daily-activity-summary" class="daily-activity-summary"></div>
+          <div id="life-timeline" class="life-timeline"></div>
+        </section>
+        <details class="weekly-review" open>
+          <summary><span>周回顾</span><small id="week-review-range"></small></summary>
+          <div class="week-review-nav"><button id="week-review-prev" type="button">‹ 上一周</button><button id="week-review-current" type="button">回到本周</button><button id="week-review-next" type="button">下一周 ›</button></div>
+          <div id="week-review-stats" class="week-review-stats"></div>
+          <div id="week-review-days" class="week-review-days"></div>
+          <div id="week-review-highlights" class="week-review-highlights"></div>
+          <blockquote id="week-review-comment" class="week-review-comment"></blockquote>
+          <div class="week-review-subtitle">这一周完成的事</div>
+          <div id="week-review-completed" class="week-review-completed"></div>
+        </details>
+        <details class="usage-details" open>
+          <summary>设备使用档案（兑换不会改变这里）</summary>
+          <div class="usage-calendar">
+            <div class="usage-calendar-header">
+              <button id="usage-month-prev" type="button" aria-label="上个月">‹</button>
+              <strong id="usage-month-label"></strong>
+              <button id="usage-month-next" type="button" aria-label="下个月">›</button>
+            </div>
+            <div class="usage-calendar-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <div id="usage-calendar-days" class="usage-calendar-days"></div>
+            <small>亮起的日期表示当天使用过桌宠；没有记录的日期会置灰。</small>
+          </div>
+          <div id="usage-selected-date" class="usage-selected-date"></div>
+          <div id="usage-summary" class="usage-summary"></div>
+          <div id="app-usage-list" class="app-usage-list"></div>
+          <button id="enable-usage-monitor" class="wide-button">启用屏幕、软件与按键计数</button>
+          <small id="usage-permission-note">不会记录具体按键、输入内容、窗口标题或文件内容。</small>
+        </details>
+        <div id="routine-summary" class="routine-summary"></div>
+        <details>
+          <summary>生活提醒时间</summary>
+          <div class="settings-grid">
+            <label>安静开始<input id="quiet-start" type="time"></label><label>安静结束<input id="quiet-end" type="time"></label>
+            <label>最短间隔<input id="min-interval" type="number" min="15" max="180"></label><label>每日上限<input id="daily-limit" type="number" min="1" max="30"></label>
+          </div>
+          <button id="save-routine" class="wide-button">保存</button>
+        </details>
+      </section>
+
+      <section id="info-panel" class="card-panel">
+        <div class="profile-hero"><div id="profile-avatar" class="profile-avatar">ME</div><div><strong id="profile-display-name">你</strong><span id="profile-current-title">本地生活档案</span><small id="profile-account-status">仅保存在这台 Mac</small></div><button id="edit-profile-name" type="button">修改名字</button></div>
+        <form id="profile-name-editor" class="profile-name-editor" hidden>
+          <label for="profile-name-input">角色应该怎样称呼你？</label>
+          <input id="profile-name-input" maxlength="20" autocomplete="off" placeholder="输入用户名">
+          <small id="profile-name-cost">首次设置免费</small>
+          <div><button id="profile-name-cancel" type="button">取消</button><button id="profile-name-save" type="submit">保存</button></div>
+        </form>
+        <div class="profile-tabs"><button type="button" data-profile-view="overview" class="active">总览</button><button type="button" data-profile-view="achievements">成就</button><button type="button" data-profile-view="collection">外观</button></div>
+        <div id="profile-overview" class="profile-view">
+          <div id="profile-stat-grid" class="profile-stat-grid"></div>
+          <div class="section-label">当前角色关系</div>
+          <div class="bond-card"><div><strong id="bond-stage">普通同事感</strong><span id="character-role">保持分寸的工作同伴</span></div><b id="trust-value">0</b><div class="progress"><i id="trust-progress"></i></div></div>
+          <div id="persona-card" class="persona-card"></div>
+          <div class="bond-growth-card">
+            <span id="bond-daily-status">今日亲密度 0 / 10</span>
+            <small>每天全角色合计最多用工作时长兑换 1 点；按键代币用于成就收藏与外观。</small>
+            <div class="bond-token-grid">
+              <div><span>工作计时代币</span><strong id="time-token-balance">0 分钟</strong><small id="time-token-requirement"></small><button data-redeem-currency="workSeconds" type="button">兑换 1 点亲密度</button></div>
+              <div><span>按键代币</span><strong id="key-token-balance">0 次</strong><small id="key-token-requirement">可在收藏页消费</small><button type="button" data-profile-jump="collection">查看收藏</button></div>
+            </div>
+            <small>点击每日最多 2 点，聊天每日最多 3 点；全部自然互动合计每日不超过 10 点。</small>
+          </div>
+          <div class="section-label">重要记忆</div><div id="memory-list" class="memory-list"></div>
+          <div class="section-label">切换陪伴角色</div><div id="character-switcher" class="character-switcher"></div>
+          <button id="save-current-character" class="wide-button">保存当前角色与记忆</button><small id="saved-character-status" class="saved-character-status"></small>
+        </div>
+        <div id="profile-achievements" class="profile-view" hidden><div id="achievement-summary" class="achievement-summary"></div><div id="achievement-filters" class="achievement-filters"></div><div id="achievement-list" class="achievement-list"></div></div>
+        <div id="profile-collection" class="profile-view" hidden><div class="wallet-card"><span>按键代币余额</span><strong id="collection-key-balance">0</strong><small>主题会同时改变界面颜色、字体、气泡与计时器</small></div><div id="collection-list" class="collection-list"></div><div class="local-account-note"><strong>本地档案</strong><span>当前资料、外观与解锁状态只保存在这台 Mac；登录与云同步将在后续版本加入。</span></div></div>
+      </section>
+
+      <section id="settings-panel" class="card-panel">
+        <div class="setting-block">
+          <label class="range-label">桌宠大小 <output id="pet-scale-value">100%</output></label>
+          <input id="pet-scale" type="range" min="75" max="105" step="5" value="100">
+        </div>
+        <div class="setting-block timer-settings">
+          <label><span>桌面显示计时器</span><input id="show-desktop-timer" type="checkbox" checked></label>
+          <label><span>开始与结束提示音</span><input id="timer-sound" type="checkbox" checked></label>
+          <label><span>自动循环工作与休息</span><input id="timer-auto-cycle" type="checkbox" checked></label>
+          <label><span>工作时长</span><input id="timer-work-minutes" type="number" min="1" max="180" value="25"> 分钟</label>
+          <label><span>休息时长</span><input id="timer-rest-minutes" type="number" min="1" max="60" value="5"> 分钟</label>
+        </div>
+        <div class="setting-block timer-settings">
+          <label><span>智能识别工作状态</span><input id="smart-work-enabled" type="checkbox" checked></label>
+          <label><span>持续多久后询问</span><input id="smart-work-detection-minutes" type="number" min="1" max="30" value="3"> 分钟</label>
+          <label class="work-apps-setting"><span>工作软件名称</span><textarea id="smart-work-apps" rows="3" placeholder="每行填写一个软件名称"></textarea></label>
+          <small>只读取设备统计已经提供的软件名称和活跃秒数；不读取文档、窗口标题或输入内容。浏览器默认不自动判定为工作。</small>
+        </div>
+        <div class="setting-block timer-settings">
+          <label><span>世界观与生活气泡</span><input id="lore-enabled" type="checkbox" checked></label>
+          <label><span>气泡触发间隔</span><input id="lore-interval" type="number" min="10" max="180" value="30"> 分钟</label>
+          <label><span>气泡每日上限</span><input id="lore-daily-limit" type="number" min="1" max="30" value="16"> 次</label>
+          <small>默认只使用镜海日常短台词；专注与安静时段不会主动出现，高敏感度与成人私密归档内容不会进入普通气泡。</small>
+        </div>
+        <div class="setting-block timer-settings">
+          <label><span>公共休息室自动水群</span><input id="group-life-enabled" type="checkbox" checked></label>
+          <label><span>水群频率</span><select id="group-life-frequency"><option value="quiet">安静</option><option value="normal">适中</option><option value="lively">热闹</option></select></label>
+          <label><span>基础每日上限</span><input id="group-life-daily-limit" type="number" min="1" max="20" value="8"> 个片段</label>
+          <label><span>专注期间仍可水群</span><input id="group-life-focus" type="checkbox" checked></label>
+          <small id="group-life-limit-note">当前实际上限会根据全员平均亲密度提高。</small>
+        </div>
+        <div class="setting-block">
+          <label for="persona-prompt">当前角色附加 Prompt</label>
+          <textarea id="persona-prompt" rows="5" placeholder="补充角色身份、性格、语气、边界和示例对白…"></textarea>
+          <label for="world-context">OC 世界观背景</label>
+          <textarea id="world-context" rows="5" placeholder="填写所有角色共享的世界观、地点、组织和历史背景…"></textarea>
+          <button id="save-character-settings" class="wide-button">保存角色与世界观</button>
+        </div>
+        <details>
+          <summary>角色关系网络</summary>
+          <div id="relationship-network" class="relationship-network"></div>
+          <form id="relationship-form" class="relationship-form">
+            <select id="relationship-source" aria-label="第一个角色"></select>
+            <select id="relationship-type" aria-label="关系类型"><option value="friends">朋友</option><option value="colleagues">同事</option><option value="family">亲人</option><option value="mentor">师徒</option><option value="rivals">竞争对手</option><option value="trusted_allies">可靠盟友</option><option value="acquaintances">一般认识</option></select>
+            <select id="relationship-target" aria-label="第二个角色"></select>
+            <input id="relationship-note" maxlength="80" placeholder="可选：补充称呼、相处方式或边界">
+            <button type="submit">加入关系网络</button>
+          </form>
+          <small class="relationship-help">锁定关系来自人物设定，不能在这里删除；新增关系会参与多人聊天的人物提示。</small>
+        </details>
+        <details>
+          <summary>允许打开的项目</summary>
+          <div class="action-grid">
+            <button data-desktop='{"kind":"launch_app","app":"finder"}'>Finder</button><button data-desktop='{"kind":"launch_app","app":"chrome"}'>Google Chrome</button>
+            <button data-desktop='{"kind":"launch_app","app":"obsidian"}'>Obsidian</button><button data-desktop='{"kind":"launch_app","app":"wechat"}'>微信</button>
+          </div>
+        </details>
+        <details>
+          <summary>模型与角色包</summary>
+          <form id="model-form" class="stack-form">
+            <label>模型供应商<select id="model-provider"><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option><option value="custom">自定义兼容服务</option></select></label>
+            <label id="model-protocol-label">接口类型<select id="model-protocol"><option value="responses">Responses API</option><option value="chat-completions">Chat Completions</option></select></label>
+            <input id="model-endpoint" placeholder="API 基础地址"><input id="model-name" placeholder="模型名称">
+            <div id="model-key-saved" class="model-key-saved" hidden><span>✓ API Key 已安全保存</span><button id="change-model-key" type="button">更换密钥</button></div>
+            <input id="model-key" type="password" autocomplete="new-password" placeholder="输入新的 API Key">
+            <button>保存并切换到此供应商</button><small id="model-status">未配置时使用固定台词与本地回复。</small>
+          </form>
+          <div class="package-actions"><button id="export-character">导出角色</button><label>导入角色<input id="import-character" type="file" accept="application/json"></label></div>
+        </details>
+        <details>
+          <summary>数据备份与恢复</summary>
+          <div class="backup-panel">
+            <small id="backup-status">正在读取备份状态…</small>
+            <div class="backup-actions"><button id="backup-now" type="button">创建本地快照</button><button id="backup-export" type="button">导出备份文件</button><button id="backup-import" type="button">从文件恢复</button><button id="backup-restore-latest" type="button">恢复最近备份</button></div>
+            <small>包含角色、聊天、亲密度、待办、活动记录、成就与设置；API Key 不会写入备份。程序每隔约 6 小时自动保留一份，最多保存 10 份。</small>
+          </div>
+        </details>
+      </section>
+    </aside>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
